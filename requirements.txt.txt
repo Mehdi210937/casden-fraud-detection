@@ -1,0 +1,61 @@
+# Détection de Fraude Bancaire
+
+Projet de Data Science réalisé dans le cadre d'une candidature pour un stage Data chez CASDEN Banque Populaire.
+
+## Objectif
+
+Construire un modèle de Machine Learning capable de détecter les transactions frauduleuses à partir de données bancaires anonymisées.
+
+## Dataset
+
+- **Source** : [Kaggle - Credit Card Fraud Detection](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud)
+- **Volume** : 284 807 transactions
+- **Fraudes** : 492 (0.173%)
+- **Features** : 30 variables (V1-V28 anonymisées par PCA + Time + Amount)
+
+## Résultats
+
+| Métrique | Valeur |
+|----------|--------|
+| AUC-ROC | 0.97 |
+| Recall (Fraude) | 76% |
+| Precision (Fraude) | 84% |
+| F1-Score (Fraude) | 80% |
+
+## Approche
+
+1. **EDA** : Analyse du déséquilibre des classes, distribution des montants, corrélations
+2. **Préparation** : Split stratifié train/test (70/30)
+3. **Modélisation** : Random Forest avec `class_weight='balanced'`
+4. **Analyse du seuil** : Étude du compromis precision/recall selon le contexte métier
+
+## Recommandations métier
+
+- Utiliser un seuil de 0.3-0.4 pour maximiser la détection
+- Système d'alertes multi-niveaux :
+  - Proba > 0.7 → Blocage automatique
+  - Proba 0.3-0.7 → Vérification manuelle
+  - Proba < 0.3 → Transaction validée
+
+## Pistes d'amélioration
+
+- Tester XGBoost / LightGBM
+- Techniques de resampling (SMOTE)
+- Enrichissement avec données externes (géolocalisation, historique client)
+- Monitoring du drift en production
+
+## Structure
+```
+├── data/
+│   └── creditcard.csv
+├── notebooks/
+│   └── fraud_detection.ipynb
+├── *.png (visualisations)
+└── README.md
+```
+
+## Auteur
+
+**Mehdi Elmesbahi**  
+Master Big Data, BI & Analytics - Université Sorbonne Paris Nord  
+[LinkedIn](https://www.linkedin.com/in/mehdi-e-69b402242/) | [GitHub](https://github.com/Mehdi210937)
